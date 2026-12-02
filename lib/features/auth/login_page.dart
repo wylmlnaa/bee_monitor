@@ -86,6 +86,9 @@ class _LoginPageState extends State<LoginPage> {
         await GoogleSignIn.instance.initialize(
           clientId:
               kIsWeb && googleWebClientId.isNotEmpty ? googleWebClientId : null,
+          serverClientId: !kIsWeb && googleWebClientId.isNotEmpty
+              ? googleWebClientId
+              : null,
         );
         _googleInitialized = true;
       }
